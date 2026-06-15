@@ -1,0 +1,103 @@
+import matplotlib.pyplot as plt
+import pandas as pd
+import seaborn as sns
+
+# 1. Yahan apne file ka poora address paste kar dijiye (r likhna mat bhoolna)
+file_name = r"C:\Users\ASUS\Downloads\API_SP.POP.TOTL_DS2_en_csv_v2_346039\Metadata_Country_API_SP.POP.TOTL_DS2_en_csv_v2_346039.csv"
+import pandas as pd
+import seaborn as sns
+
+# 1. Yahan apne file ka poora address paste kar dijiye (r likhna mat bhoolna)
+file_name = r"C:\Users\ASUS\Downloads\API_SP.POP.TOTL_DS2_en_csv_v2_346039\Metadata_Country_API_SP.POP.TOTL_DS2_en_csv_v2_346039.csv"
+
+# Load the file
+df_country = pd.read_csv(file_name)
+
+# Drop rows where 'Region' or 'IncomeGroup' is missing
+df_clean = df_country.dropna(subset=["Region", "IncomeGroup"])
+
+# Set visual theme
+sns.set_theme(style="whitegrid")
+
+# --- PLOT 1: REGION DISTRIBUTION ---
+order_region = df_clean["Region"].value_counts().index
+plt.figure(figsize=(10, 6))
+sns.countplot(y="Region", data=df_clean, order=order_region, palette="viridis")
+plt.title("Distribution of Countries by Region", fontsize=14, fontweight="bold")
+plt.xlabel("Number of Countries", fontsize=12)
+plt.ylabel("Region", fontsize=12)
+plt.tight_layout()
+plt.savefig(
+    r"C:\Users\ASUS\OneDrive\Desktop\Prodigy_DS_Task_01\region_distribution.png",
+    bbox_inches="tight",
+    dpi=300,
+)
+plt.show()
+
+# --- PLOT 2: INCOME GROUP DISTRIBUTION ---
+order_income = df_clean["IncomeGroup"].value_counts().index
+plt.figure(figsize=(10, 6))
+sns.countplot(
+    x="IncomeGroup", data=df_clean, order=order_income, palette="muted"
+)
+plt.title(
+    "Distribution of Countries by Income Group", fontsize=14, fontweight="bold"
+)
+plt.xlabel("Income Group", fontsize=12)
+plt.ylabel("Number of Countries", fontsize=12)
+plt.xticks(rotation=15)
+plt.tight_layout()
+plt.savefig(
+    r"C:\Users\ASUS\OneDrive\Desktop\Prodigy_DS_Task_01\income_group_distribution.png",
+    bbox_inches="tight",
+    dpi=300,
+)
+plt.show()
+
+print("✅ Task-01 completed successfully inside VS Code!")
+
+# Load the file
+df_country = pd.read_csv(file_name)
+
+# Drop rows where 'Region' or 'IncomeGroup' is missing
+df_clean = df_country.dropna(subset=["Region", "IncomeGroup"])
+
+# Set visual theme
+sns.set_theme(style="whitegrid")
+
+# --- PLOT 1: REGION DISTRIBUTION ---
+order_region = df_clean["Region"].value_counts().index
+plt.figure(figsize=(10, 6))
+sns.countplot(y="Region", data=df_clean, order=order_region, palette="viridis")
+plt.title("Distribution of Countries by Region", fontsize=14, fontweight="bold")
+plt.xlabel("Number of Countries", fontsize=12)
+plt.ylabel("Region", fontsize=12)
+plt.tight_layout()
+plt.savefig(
+    r"C:\Users\ASUS\OneDrive\Desktop\Prodigy_DS_Task_01\region_distribution.png",
+    bbox_inches="tight",
+    dpi=300,
+)
+plt.show()
+
+# --- PLOT 2: INCOME GROUP DISTRIBUTION ---
+order_income = df_clean["IncomeGroup"].value_counts().index
+plt.figure(figsize=(10, 6))
+sns.countplot(
+    x="IncomeGroup", data=df_clean, order=order_income, palette="muted"
+)
+plt.title(
+    "Distribution of Countries by Income Group", fontsize=14, fontweight="bold"
+)
+plt.xlabel("Income Group", fontsize=12)
+plt.ylabel("Number of Countries", fontsize=12)
+plt.xticks(rotation=15)
+plt.tight_layout()
+plt.savefig(
+    r"C:\Users\ASUS\OneDrive\Desktop\Prodigy_DS_Task_01\income_group_distribution.png",
+    bbox_inches="tight",
+    dpi=300,
+)
+plt.show()
+
+print("✅ Task-01 completed successfully inside VS Code!")
